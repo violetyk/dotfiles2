@@ -25,16 +25,12 @@ default_shell = "fish"
 shell_mode = "login"
 
 [keys]
-# 左手人差し指で押せる ctrl+英字は、fish の peco（ctrl+s/r/b/j/g）と
-# readline/vim（ctrl+f=forward-char・画面送り、ctrl+v=quoted-insert・矩形選択）で
-# 埋まっていて空きが無い。そこで ghostty 側の ctrl+t> バインドを止めて
-# ctrl+t を herdr に譲った（ctrl+q は小指で押しづらいため変更）。
-# ghostty 自身の分割・タブは既定の cmd 系を使う。
-prefix = "ctrl+t"
+# Ghostty の ctrl+t と競合しないようにする。
+prefix = "ctrl+q"
 
-# 以下は以前 ghostty の ctrl+t>... に割り当てていたのと同じ指の形。
+# Ghostty の ctrl+t に続くキーと揃える。
 # c/n/p（タブ）と h/j/k/l（ペイン移動）と z（ズーム）と v（右に分割）は既定のまま一致。
-split_horizontal = "prefix+s"   # 下に分割（旧 ghostty の ctrl+t>s。既定は prefix+minus）
+split_horizontal = "prefix+s"   # 下に分割（Ghostty の ctrl+t>s。既定は prefix+minus）
 settings = "prefix+shift+s"     # s を分割に譲る
 # 閉じる系は既定のまま使う（close_pane=prefix+x, close_tab=prefix+shift+x,
 # close_workspace=prefix+shift+d）。prefix+q には割り当てない。
@@ -43,11 +39,10 @@ settings = "prefix+shift+s"     # s を分割に譲る
 # （herdrdev/herdr#4379）、設定でも塞げない。修正 #4409 は 2026-09-20 に master へ
 # マージ済みなので、次の安定版が出たら prefix+q に戻してよい。
 detach = "prefix+d"             # tmux と同じ d（既定は prefix+q だが、q は空けておく）
-reload_config = "prefix+r"      # 旧 ghostty の ctrl+t>r。既定は prefix+shift+r
+reload_config = "prefix+r"      # Ghostty の ctrl+t>r。既定は prefix+shift+r
 resize_mode = "prefix+shift+r"  # r を reload_config に譲る
 
 # ワークスペース系。ピッカーは既定の prefix+w のまま。
-# t は空きで、prefix=ctrl+t と同じ指で連打して次へ送れる（既定は未設定）。
 # 番号ジャンプは「タブの prefix+1..9 のワークスペース版」として shift を足した（既定は未設定）。
 # 作成は「タブ作成 prefix+c のワークスペース版」として shift+c に揃えた（既定は prefix+shift+n）。
 next_workspace = "prefix+t"             # 次のワークスペースへ
